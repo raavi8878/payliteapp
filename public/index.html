@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayLite</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">P</span> PayLite</div>
+    <div class="topbar-right" id="topbar-user" hidden>
+      <span id="user-name"></span>
+      <button type="button" class="link-button" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="login-view" class="card narrow" hidden>
+      <h1>Log in</h1>
+      <p class="muted">Send money to friends in seconds.</p>
+      <form id="login-form" novalidate>
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required />
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        <p class="error" id="login-error" role="alert"></p>
+        <button type="submit" class="primary">Log in</button>
+      </form>
+      <p class="hint">Demo account: demo@paylite.app / demo1234</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-view" hidden>
+      <div class="grid">
+        <div class="card balance-card">
+          <p class="muted">Available balance</p>
+          <p class="balance" id="balance" aria-live="polite">$0.00</p>
+        </div>
+
+        <div class="card">
+          <h2>Send money</h2>
+          <form id="send-form" novalidate>
+            <label for="recipient">To</label>
+            <select id="recipient" name="recipientId" required></select>
+
+            <label for="amount">Amount ($)</label>
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+
+            <label for="note">Note (optional)</label>
+            <input id="note" name="note" type="text" maxlength="140" placeholder="What's it for?" />
+
+            <p class="error" id="send-error" role="alert"></p>
+            <button type="submit" class="primary" id="send-button">Send</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent transfers</h2>
+        <ul class="transfers" id="transfer-list"></ul>
+        <p class="muted" id="no-transfers">No transfers yet.</p>
+      </div>
+
+      <p class="footer-link">
+        <button type="button" class="link-button" id="reset-button">Reset demo data</button>
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
